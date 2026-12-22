@@ -10,7 +10,7 @@ services:
     ports:
       - "127.0.0.1:3000:3000"     # kalau reverse proxy berjalan sebagai container lain, Pak Jeff yang menentukan cara menyambungkannya
     env_file:
-      - stack.env
+      - ../stack.env
     environment:
       TZ: Asia/Jakarta
       NODE_ENV: production
