@@ -1,0 +1,13 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "functions": {
+    "api/chat.js": {
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    { "source": "/api/me", "destination": "/api/session?action=me" },
+    { "source": "/api/logout", "destination": "/api/session?action=logout" }
+  ]
+}

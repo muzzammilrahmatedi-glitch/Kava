@@ -1,0 +1,26 @@
+# docker-compose.yml
+# File "YAML" ini memberi tahu Docker cara menjalankan KAVA.
+# Jalankan dengan:  docker compose up -d --build
+services:
+  kava:
+    build: .                      # buat image dari Dockerfile di folder ini
+    container_name: kava
+    restart: unless-stopped       # hidup lagi otomatis kalau server restart / aplikasi crash
+    ports:
+      - "127.0.0.1:3000:3000"     # hanya bisa dibuka dari server itu sendiri; reverse proxy (HTTPS) yang meneruskan dari luar
+    env_file:
+      - .env                      # semua rahasia (API key dll) dibaca dari file .env, TIDAK disimpan di GitHub
+    environment:
+      TZ: Asia/Jakarta
+      NODE_ENV: production
+      COOKIE_CROSS_SITE: "true"   # cookie login untuk iframe di NocoBase; butuh HTTPS. Isi "false" hanya kalau tes lewat http biasa
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"           # log dibatasi supaya disk tidak penuh
+        max-file: "5"
