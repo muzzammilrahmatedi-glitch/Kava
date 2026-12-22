@@ -8,13 +8,13 @@ services:
     container_name: kava
     restart: unless-stopped
     ports:
-      - "127.0.0.1:3001:3000"     # kalau reverse proxy berjalan sebagai container lain, Pak Jeff yang menentukan cara menyambungkannya
+      - "3001:3000"     # kalau reverse proxy berjalan sebagai container lain, Pak Jeff yang menentukan cara menyambungkannya
     env_file:
       - ../stack.env
     environment:
       TZ: Asia/Jakarta
       NODE_ENV: production
-      COOKIE_CROSS_SITE: "true"
+      COOKIE_CROSS_SITE: "false"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
